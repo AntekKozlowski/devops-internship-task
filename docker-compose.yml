@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    image: devops-task-app:latest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

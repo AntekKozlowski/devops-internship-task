@@ -1,0 +1,13 @@
+---
+- name: Deploy application using Docker Compose
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    # Run docker-compose to start the container
+    - name: Start container via Docker Compose
+      command: docker compose up -d
+      args:
+        # Execute the command in the directory where the playbook resides
+        chdir: "{{ playbook_dir }}"
